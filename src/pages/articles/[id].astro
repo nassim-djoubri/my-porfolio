@@ -1,0 +1,39 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import type { GetStaticPaths } from "astro";
+import { render } from "astro:content";
+import { getCollection } from "astro:content";
+export const getStaticPaths = (async () => {
+    const articles = await getCollection("articles");
+    
+    return articles.map(article => ({
+        params: { id: article.id },
+        props: { article } 
+    }));
+}) satisfies GetStaticPaths;
+
+const { article } = Astro.props;
+
+const formatted = new Intl.DateTimeFormat('fr-FR', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric'
+}).format(article.data.pubDate);
+
+const { Content } = await render(article);
+---
+<BaseLayout>
+    <div class="mt-5 text-neutral-500">
+        <a href="/articles">&larr; Tous les articles</a>
+    </div>
+
+    <div class="mt-5 flex flex-col gap-2 py-10">
+        <p class="text-neutral-400">{formatted}</p>
+        <h1 class="text-3xl font-bold">{article.data.title}</h1>
+        <p class="text-md text-neutral-600">{article.data.desc}</p>
+    </div>
+
+    <div id="content" class="mt-5">
+        <Content/>
+    </div>
+</BaseLayout>

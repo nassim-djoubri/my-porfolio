@@ -1,12 +1,6 @@
 ---
-import "../styles/global.css";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ArticleItem from "../components/ArticleItem.astro";
-import { getCollection } from "astro:content";
-
-
-const articles = await getCollection("articles");
-
+import ArticleList from "../components/ArticleList.astro";
 ---
 
 <BaseLayout>
@@ -26,17 +20,6 @@ const articles = await getCollection("articles");
     <div class="mt-15">
         <h2 class="text-xl mb-5">Articles</h2>
 
-        {articles.length > 0 ? 
-            articles.map(article => {
-                return (
-                    <ArticleItem 
-                        title={article.data.title}
-                        desc={article.data.desc}
-                        publiedAt={article.data.pubDate}
-                    />
-                );
-            }) : 
-            <p class="text-neutral-500 text-center text-sm">Les articles arriveront prochainement...</p>
-        }
+        <ArticleList />
     </div>
 </BaseLayout>
