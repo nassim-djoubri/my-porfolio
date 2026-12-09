@@ -1,0 +1,30 @@
+---
+---
+<html lang="fr">
+	<head>
+		<meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width" />
+        <meta name="generator" content={Astro.generator} />
+        <title>Nassim DJOUBRI</title>
+    </head>
+
+	<body class="md:w-[60%] w-full px-20 pt-3 m-auto font-sans min-h-screen flex flex-col">
+        <header>
+            <navbar class="flex justify-between">
+                <div>
+                    <a class="font-medium" href="/">Nassim DJOUBRI</a>
+                </div>
+
+                <ul class="flex">
+                </ul>
+            </navbar>
+        </header>
+        <main class="min-h-dh flex-1">
+            <slot />
+        </main>
+        <footer class="border-t-1 border-gray-300 h-[40px] flex justify-between items-center">
+            <p class="text-xs text-gray-400">2026 Nassim DJOUBRI</p>
+            <p class="text-xs text-gray-400">Tous droits réservés</p>
+        </footer>
+    </body>
+</html>

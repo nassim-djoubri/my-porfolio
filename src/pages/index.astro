@@ -1,49 +1,26 @@
 ---
 import "../styles/global.css";
+import BaseLayout from "../layouts/BaseLayout.astro";
 
 ---
 
-<html lang="fr">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Nassim DJOUBRI</title>
-	</head>
-	<body class="md:w-[60%] w-full px-20 pt-3 m-auto font-sans min-h-screen flex flex-col">
-        <navbar class="flex justify-between">
-            <div>
-                <a class="font-medium" href="/">Nassim DJOUBRI</a>
-            </div>
+<BaseLayout>
+    <div class="mt-20 flex flex-col gap-2">
+        <h1 class="text-3xl font-medium">Nassim DJOUBRI</h1>
+        <p class="text-gray-400">Développeur Full-Stack - Rouen, France</p>
+        <p class="mt-2 font-regular">
+                  Je concoie et développe des applications et sites web rapides et accessibles. Ce site et une vitrine de mes projets, recherches et découvertes.
+        </p>
 
-            <ul class="flex">
-            </ul>
-        </navbar>
+        <div class="flex gap-2">
+            <a class="text-sm font-medium underline" href="#">Github</a>
+            <a class="text-sm font-medium underline" href="#">LinkedIn</a>
+        </div>
+    </div>
 
-        <main class="min-h-dh flex-1">
-            <div class="mt-20 flex flex-col gap-2">
-                <h1 class="text-3xl font-medium">Nassim DJOUBRI</h1>
-                <p class="text-gray-400">Développeur Full-Stack - Rouen, France</p>
-                <p class="mt-2 font-regular">
-                Je concoie et développe des applications et sites web rapides et accessibles. Ce site et une vitrine de mes projets, recherches et découvertes.
-                </p>
+    <div class="mt-15">
+        <h2 class="text-xl mb-5">Articles</h2>
 
-                <div class="flex gap-2">
-                    <a class="text-sm font-medium underline" href="#">Github</a>
-                    <a class="text-sm font-medium underline" href="#">LinkedIn</a>
-                </div>
-            </div>
-
-            <div class="mt-15">
-                <h2 class="text-xl mb-5">Articles</h2>
-
-                <p class="text-gray-500 text-center">Les articles arriveront prochainement...</p> 
-            </div>
-        </main>
-
-        <footer class="border-t-1 border-gray-300 h-[40px] flex justify-between items-center">
-            <p class="text-xs text-gray-400">2026 Nassim DJOUBRI</p>
-            <p class="text-xs text-gray-400">Tous droits réservés</p>
-        </footer>
-	</body>
-</html>
+        <p class="text-gray-500 text-center">Les articles arriveront prochainement...</p> 
+    </div>
+</BaseLayout>
