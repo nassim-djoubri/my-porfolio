@@ -1,0 +1,27 @@
+---
+const { title, desc, publiedAt } = Astro.props;
+
+const formatted = new Intl.DateTimeFormat('fr-FR', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric'
+}).format(publiedAt);
+---
+
+<div class="flex flex-col border-b border-slate-300 gap-1 py-5">
+     
+    <div>
+        <p class="text-sm text-neutral-500">
+        {formatted}
+        </p>
+
+        <h4 class="font-medium text-lg">
+            {title}
+        </h4>
+    </div>
+
+    <p class="font-md text-neutral-500">
+        {desc}
+    </p>
+</div>
+

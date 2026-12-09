@@ -1,6 +1,62 @@
 ---
 import "../styles/global.css";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ArticleItem from "../components/ArticleItem.astro";
+
+
+// Sample Data
+const articles = [
+    {
+        title: "Automatiser le déploiement d'un site Astro sur VPS",
+        desc: "GitHub Actions, rsync et Nginx : une méthode simple pour publier le site à chaque push.",
+        publiedAt: new Date('2026-12-06')
+    },
+    {
+        title: "Découvrir Astro : créer un site web avec des fichiers Markdown",
+        desc: "Comprendre le fonctionnement d'Astro, son architecture et la génération de pages à partir de contenu Markdown.",
+        publiedAt: new Date('2026-12-04')
+    },
+    {
+        title: "Comprendre le fonctionnement de Nginx",
+        desc: "Installation, configuration des virtual hosts et découverte du rôle de serveur web et de reverse proxy.",
+        publiedAt: new Date('2026-12-02')
+    },
+    {
+        title: "Mettre en place un environnement Linux sur VPS",
+        desc: "Les premières étapes pour sécuriser un serveur, configurer SSH, gérer les utilisateurs et installer les outils essentiels.",
+        publiedAt: new Date('2026-11-29')
+    },
+    {
+        title: "Découvrir GitHub Actions et l'intégration continue",
+        desc: "Créer son premier workflow CI/CD pour automatiser les tests et les tâches répétitives d'un projet.",
+        publiedAt: new Date('2026-11-26')
+    },
+    {
+        title: "Comprendre les bases du réseau avec la programmation en C",
+        desc: "Découvrir les sockets, les ports réseau et les mécanismes permettant à deux programmes de communiquer.",
+        publiedAt: new Date('2026-11-24')
+    },
+    {
+        title: "Créer une application Laravel avec une authentification personnalisée",
+        desc: "Mise en place de formulaires d'inscription et de connexion, validation des données et personnalisation du modèle User.",
+        publiedAt: new Date('2026-11-20')
+    },
+    {
+        title: "Découvrir Tailwind CSS et son approche utility-first",
+        desc: "Comprendre les classes utilitaires, structurer ses composants et construire une interface responsive sans multiplier les fichiers CSS.",
+        publiedAt: new Date('2026-11-17')
+    },
+    {
+        title: "Comprendre les migrations et les relations avec Laravel",
+        desc: "Concevoir une base de données relationnelle, définir les clés étrangères et gérer l'évolution du schéma avec Artisan.",
+        publiedAt: new Date('2026-11-14')
+    },
+    {
+        title: "Déployer et administrer son premier VPS",
+        desc: "Découvrir les bases de l'administration système : connexion SSH, gestion des services, permissions et surveillance du serveur.",
+        publiedAt: new Date('2026-11-10')
+    }
+];
 
 ---
 
@@ -9,7 +65,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <h1 class="text-3xl font-medium">Nassim DJOUBRI</h1>
         <p class="text-gray-400">Développeur Full-Stack - Rouen, France</p>
         <p class="mt-2 font-regular">
-                  Je concoie et développe des applications et sites web rapides et accessibles. Ce site et une vitrine de mes projets, recherches et découvertes.
+        Je concoie et développe des applications et sites web rapides et accessibles. Ce site et une vitrine de mes projets, recherches et découvertes.
         </p>
 
         <div class="flex gap-2">
@@ -21,6 +77,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <div class="mt-15">
         <h2 class="text-xl mb-5">Articles</h2>
 
-        <p class="text-gray-500 text-center">Les articles arriveront prochainement...</p> 
+        {articles.map(article => {
+            return (
+                <ArticleItem 
+                    title={article.title}
+                    desc={article.desc}
+                    publiedAt={article.publiedAt}
+                />
+            );
+        })}
     </div>
 </BaseLayout>
